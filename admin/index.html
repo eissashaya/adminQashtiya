@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="إدارة منتجات متجر قشطيه">
+    <title>إدارة المتجر | قشطيه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="admin.js"></script>
+</head>
+<body>
+    <main class="page">
+        <header class="topbar">
+            <a class="brand" href="../index.html"><span class="brand-mark">ق</span><span>قشطيه <small>لوحة إدارة المتجر</small></span></a>
+            <button id="signOutButton" class="button button-light hidden" type="button">تسجيل الخروج</button>
+        </header>
+
+        <section id="setupNotice" class="notice hidden" role="status">
+            <h2>أكمل إعداد Firebase</h2>
+            <p>أضف بيانات مشروع Firebase في الملف <code>firebase-config.js</code> بجذر الموقع، ثم فعّل Authentication (Email/Password) وFirestore وStorage.</p>
+        </section>
+
+        <section id="loginPanel" class="login-panel">
+            <div class="panel-heading">
+                <div class="login-badge" aria-hidden="true">🔐</div>
+                <span class="eyebrow">بوابة الإدارة • قشطيه</span>
+                <h1>تسجيل الدخول إلى لوحة التحكم</h1>
+                <p>أدخل بريدك الإلكتروني وكلمة المرور لإدارة منتجات المتجر.</p>
+            </div>
+            <form id="loginForm" class="form-grid">
+                <label>البريد الإلكتروني
+                    <input id="loginEmail" type="email" autocomplete="username" placeholder="example@gmail.com" required>
+                </label>
+                <label>كلمة المرور
+                    <div class="password-field">
+                        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                        <button id="togglePasswordButton" class="toggle-password" type="button" aria-label="إظهار كلمة المرور">إظهار</button>
+                    </div>
+                </label>
+                <p id="loginError" class="login-error hidden" role="alert"></p>
+                <button class="button button-primary full-width" type="submit">دخول إلى لوحة التحكم</button>
+            </form>
+            <div class="login-footer">
+                <a class="back-link" href="../index.html">← العودة إلى صفحة المتجر</a>
+            </div>
+        </section>
+
+        <section id="dashboard" class="hidden">
+            <div class="welcome-row">
+                <div><span class="eyebrow">إدارة المتجر</span><h1>المنتجات</h1><p>أضف المنتجات وعدّل تفاصيلها وصورها.</p></div>
+                <button id="addProductButton" class="button button-primary" type="button"><span>＋</span> إضافة منتج</button>
+            </div>
+            <div class="stats"><div class="stat-card"><span>إجمالي المنتجات</span><strong id="productCount">0</strong></div><div class="stat-card"><span>المنتجات المعروضة</span><strong id="activeCount">0</strong></div></div>
+            <div id="productGrid" class="product-grid"></div>
+        </section>
+    </main>
+
+    <dialog id="productDialog" class="product-dialog">
+        <form id="productForm" class="dialog-form">
+            <div class="dialog-heading"><div><span class="eyebrow">تفاصيل المنتج</span><h2 id="dialogTitle">إضافة منتج</h2></div><button id="closeDialogButton" class="icon-button" type="button" aria-label="إغلاق">×</button></div>
+            <input id="productId" type="hidden">
+            <label>اسم المنتج<input id="productName" maxlength="100" required></label>
+            <label>القسم<input id="productCategory" maxlength="60" placeholder="مثال: بكسات قشطيه" required></label>
+            <label>الوصف<textarea id="productDescription" rows="3" maxlength="500"></textarea></label>
+            <label>السعر (QAR)<input id="productPrice" type="number" min="0" step="0.01" required></label>
+            <label class="upload-label">صورة المنتج (من الجهاز)
+                <input id="productImage" type="file" accept="image/*">
+                <span class="upload-hint">اختر صورة JPG أو PNG أو WebP (تُضغط تلقائياً للحفظ بدون الحاجة لـ Storage).</span>
+            </label>
+            <label>أو رابط الصورة (اختياري)
+                <input id="productImageUrl" type="url" placeholder="https://... أو اتركه فارغاً عند رفع صورة">
+            </label>
+            <img id="imagePreview" class="image-preview hidden" alt="معاينة صورة المنتج">
+            <label class="checkbox-label"><input id="productActive" type="checkbox" checked> عرض المنتج في المتجر</label>
+            <div class="dialog-actions"><button class="button button-primary" type="submit">حفظ المنتج</button><button id="cancelDialogButton" class="button button-light" type="button">إلغاء</button></div>
+        </form>
+    </dialog>
+    <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>
